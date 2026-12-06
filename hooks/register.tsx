@@ -92,7 +92,7 @@ const SOUND: ThemeSound = {
   ambience: {
     layers: [
       { wave: 'brown', drone: true, gain: 0.22, filter: { type: 'bandpass', hz: 420, to: 520 }, tremolo: { hz: 0.08, depth: 0.35 } },
-      { wave: 'pink', scatter: 0.04, gain: 0.12, attack: 1.6, release: 3.5, filter: { type: 'bandpass', hz: 700 } },
+      { wave: 'pink', scatter: 0.04, gain: 0.12, attack: 1.4, release: 2.4, filter: { type: 'bandpass', hz: 700 } },
       { wave: 'sine', scatter: 0.3, notes: [4200, 4400, 4600], gain: 0.03, attack: 0.02, release: 0.12, pan: -0.6 },
       { wave: 'sine', scatter: 0.25, notes: [4300, 4500], gain: 0.03, attack: 0.02, release: 0.12, pan: 0.6 },
     ],
