@@ -1,5 +1,5 @@
 {
   "name": "lions-park-sunset",
-  "owner": { "name": "lions-park-sunset" },
+  "owner": { "name": "vlahs563" },
   "plugins": [{ "name": "lions-park-sunset", "source": "./" }]
 }
