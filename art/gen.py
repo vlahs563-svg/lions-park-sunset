@@ -7,13 +7,13 @@ def u(x): return (x-960)/960
 def roof(x): return 548-70*u(x)**2          # roof edge rises toward the near ends
 def wall(x): return 870+40*u(x)**2          # wall top drops toward the near ends
 def lerp(x,t): return roof(x)+(wall(x)-roof(x))*t
-XS=list(range(-40,W+41,40))
+XS=list(range(-40,W+41,80))
 def band(t0,t1,cls,extra=''):
-    top=' '.join(f'{x},{lerp(x,t0):.1f}' for x in XS)
-    bot=' '.join(f'{x},{lerp(x,t1):.1f}' for x in reversed(XS))
+    top=' '.join(f'{x},{lerp(x,t0):.0f}' for x in XS)
+    bot=' '.join(f'{x},{lerp(x,t1):.0f}' for x in reversed(XS))
     return f'<polygon class="{cls}" {extra} points="{top} {bot}"/>'
 def line(t):
-    return 'M'+' L'.join(f'{x} {lerp(x,t):.1f}' for x in XS)
+    return 'M'+' L'.join(f'{x} {lerp(x,t):.0f}' for x in XS)
 
 A('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1032" preserveAspectRatio="xMidYMid slice">
 <style>
@@ -187,7 +187,7 @@ for x,h,s in [(170,170,1.15),(640,120,0.9),(1640,130,0.95),(1860,180,1.2)]:
     tw.append(f'<rect x="{x-3*s:.0f}" y="{top:.0f}" width="{6*s:.0f}" height="{h:.0f}"/>')
     tw.append(f'<rect x="{x-14*s:.0f}" y="{y0-8:.0f}" width="{28*s:.0f}" height="10"/>')
     bw=84*s; bh=56*s
-    tw.append(f'<rect x="{x-bw/2:.1f}" y="{top-bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3"/>')
+    tw.append(f'<rect x="{x-bw/2:.0f}" y="{top-bh:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="3"/>')
     for r in range(3):
         for c in range(5):
             lm.append(f'M{x-bw/2+5*s+c*(bw-10*s)/5:.0f} {top-bh+5*s+r*(bh-10*s)/3:.0f}h{(bw-10*s)/5-3*s:.0f}v{(bh-10*s)/3-3*s:.0f}h{-((bw-10*s)/5-3*s):.0f}z')
@@ -203,7 +203,7 @@ A(band(-0.035,0.0,'roof'))
 A('<path d="'+line(-0.012)+'" fill="none" stroke="#9aa3bd" stroke-width="1.5" opacity="0.7"/>')
 A(band(0.0,0.06,'under'))
 # canopy lights under the roof
-cl=[f'<circle cx="{x}" cy="{lerp(x,0.035):.1f}" r="2"/>' for x in range(30,W,80)]
+cl=[f'<circle cx="{x}" cy="{lerp(x,0.035):.0f}" r="2"/>' for x in range(30,W,80)]
 A('<g fill="#fff3d0" class="glow">'+''.join(cl)+'</g>')
 A(band(0.06,0.42,'tier'))
 A(band(0.06,0.42,'','fill="url(#crowd)" opacity="0.75"'))
@@ -215,7 +215,7 @@ rb=[]
 for i in range(-2,22):
     x=i*120
     rb.append((f'M{x} 0h70v1h-70z', f'M{x+78} 0h30v1h-30z'))
-A(f'<g opacity="0.85"><g class="scroll"><g transform="translate(0,{lerp(960,0.45):.1f}) scale(1,7)"><path fill="#5b8dff" d="'+''.join(a for a,_ in rb)+'"/><path fill="#f5efe2" d="'+''.join(b for _,b in rb)+'"/></g></g></g>')
+A(f'<g opacity="0.85"><g class="scroll"><g transform="translate(0,{lerp(960,0.45):.0f}) scale(1,7)"><path fill="#5b8dff" d="'+''.join(a for a,_ in rb)+'"/><path fill="#f5efe2" d="'+''.join(b for _,b in rb)+'"/></g></g></g>')
 A(band(0.50,0.90,'tier2'))
 A(band(0.50,0.90,'','fill="url(#crowd2)" opacity="0.8"'))
 A('<path class="row" stroke-width="1.4" fill="none" opacity="0.6" d="'+' '.join(line(t) for t in [0.57,0.64,0.71,0.78,0.85])+'"/>')
@@ -223,14 +223,14 @@ A(band(0.50,0.58,'','fill="url(#shade)"'))
 # aisles
 ai=[]
 for x in range(80,W,220):
-    ai.append(f'M{x} {lerp(x,0.07):.1f} L{x+(x-960)*0.02:.1f} {lerp(x,0.42):.1f}')
-    ai.append(f'M{x+110} {lerp(x+110,0.50):.1f} L{x+110+(x+110-960)*0.03:.1f} {lerp(x+110,0.90):.1f}')
+    ai.append(f'M{x} {lerp(x,0.07):.0f} L{x+(x-960)*0.02:.0f} {lerp(x,0.42):.0f}')
+    ai.append(f'M{x+110} {lerp(x+110,0.50):.0f} L{x+110+(x+110-960)*0.03:.0f} {lerp(x+110,0.90):.0f}')
 A('<path class="aisle" stroke-width="5" fill="none" opacity="0.8" d="'+' '.join(ai)+'"/>')
 # phone lights
 pl1=[];pl2=[]
 for i in range(18):
     x=random.uniform(0,W); t=random.choice([random.uniform(0.08,0.40),random.uniform(0.52,0.88)])
-    (pl1 if i%2 else pl2).append(f'<circle cx="{x:.0f}" cy="{lerp(x,t):.0f}" r="{1.6+1.2*u(x)**2:.1f}"/>')
+    (pl1 if i%2 else pl2).append(f'<circle cx="{x:.0f}" cy="{lerp(x,t):.0f}" r="{1.6+1.2*u(x)**2:.0f}"/>')
 A('<g fill="#fff1c4" class="stars"><g class="tw1">'+''.join(pl1)+'</g><g class="tw2">'+''.join(pl2)+'</g></g>')
 
 # yellow towel card sections: VAMOS on the left, V9 on the right
@@ -263,10 +263,10 @@ def cards(text,x0,cw,t0,t1,gap=1):
                 w_=round(cw-1.6)
                 cols.setdefault(x,[]).append(f'M{x+0.8:.0f} {y+0.8:.0f}h{w_}v{hh-1.6:.0f}h-{w_}z')
         col+=len(glyph[0])+gap
-    out=[]
+    byk={}
     for x,cells in sorted(cols.items()):
-        k=int(x/W*24)%24
-        out.append(f'<path class="wv w{k}" d="{"".join(cells)}"/>')
+        byk.setdefault(int(x/W*24)%24,[]).extend(cells)
+    out=[f'<path class="wv w{k}" d="{"".join(cells)}"/>' for k,cells in sorted(byk.items())]
     return '<g class="towel">'+''.join(out)+'</g>'
 A('<!-- VAMOS V9 in yellow towels -->')
 # VAMOS V9 together across the upper tier, 최강삼성 wide across the first floor
@@ -283,9 +283,9 @@ A('<g class="towel">'+''.join(tw1)+'</g>')
 A(band(0.90,0.96,'wallc'))
 A(band(0.96,1.0,'track'))
 A('<path d="'+line(0.90)+'" fill="none" stroke="#f5c542" stroke-width="3"/>')
-ft=' '.join(f'{x},{wall(x):.1f}' for x in XS)
+ft=' '.join(f'{x},{wall(x):.0f}' for x in XS)
 A(f'<polygon class="track" points="{ft} 1960,1032 -40,1032"/>')
-def field_line(dy): return ' '.join(f'{x},{wall(x)+dy*(1+0.5*u(x)**2):.1f}' for x in XS)
+def field_line(dy): return ' '.join(f'{x},{wall(x)+dy*(1+0.5*u(x)**2):.0f}' for x in XS)
 A(f'<polygon class="grassA" points="{field_line(22)} 1960,1032 -40,1032"/>')
 for k,(d0,d1) in enumerate([(36,52),(70,92),(116,146)]):
     top=field_line(d0); bot=' '.join(reversed(field_line(d1).split(' ')))

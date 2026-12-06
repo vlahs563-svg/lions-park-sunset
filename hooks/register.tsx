@@ -109,7 +109,7 @@ const SOUND: ThemeSound = {
 
 const BASE: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'lions-park-sunset', glass: { blur: 18, opacity: 0.68 } },
+  backdrop: { scene: 'lions-park-sunset', glass: { blur: 8, opacity: 0.45 } },
 }
 
 export const register: Register = on => {
