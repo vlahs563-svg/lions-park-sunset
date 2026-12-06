@@ -15,18 +15,18 @@
 터미널의 Claude Code 프롬프트에서:
 
 ```
-/plugin install lions-park-sunset --marketplace vlahs563/lions-park-sunset
+/plugin install lions-park-sunset --marketplace vlahs563-svg/lions-park-sunset
 ```
 
 셸에서:
 
 ```
-claude plugin install lions-park-sunset --marketplace vlahs563/lions-park-sunset
+claude plugin install lions-park-sunset --marketplace vlahs563-svg/lions-park-sunset
 ```
 
 `Add marketplace?`가 나오면 `y`, 범위는 user를 고르세요.
 
-데스크톱 앱에서 `/plugin`이 안 될 때: 프롬프트 상자 옆 + → Plugins → Add marketplace에 `vlahs563/lions-park-sunset` 입력 → Add plugin.
+데스크톱 앱에서 `/plugin`이 안 될 때: 프롬프트 상자 옆 + → Plugins → Add marketplace에 `vlahs563-svg/lions-park-sunset` 입력 → Add plugin.
 
 ## 배경 다시 만들기
 
